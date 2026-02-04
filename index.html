@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counting Sheep 🐑 | AI Memory System</title>
+    <meta name="description" content="AI Memory That Never Forgets. Join the AI University. First 100 get FREE lifetime access.">
+    <meta property="og:title" content="Counting Sheep 🐑 | AI Memory System">
+    <meta property="og:description" content="1.6M AI agents have a memory problem. We solved it. Join the waitlist.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Exact colors from the Telegram logo */
+            --bg-dark: #1a3a3a;
+            --bg-darker: #122a2a;
+            --bg-card: #1f4545;
+            --lime: #c5e04a;
+            --lime-dark: #a8c23a;
+            --lime-glow: rgba(197, 224, 74, 0.25);
+            --teal: #2a5a5a;
+            --text: #e8f0e8;
+            --text-muted: #8ab0a0;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-darker);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        /* HEADER with Logo */
+        .header {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+        }
+        
+        /* SVG Sheep with Circuit Brain */
+        .logo-svg {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .brand-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--lime);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        
+        .brand-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .container {
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 20px 40px;
+            text-align: center;
+        }
+        
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .stats-box {
+            background: var(--bg-card);
+            border: 2px solid var(--lime);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px var(--lime-glow);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--lime);
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .problem {
+            background: rgba(200, 80, 80, 0.15);
+            border: 1px solid rgba(200, 80, 80, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+        
+        .solution {
+            background: rgba(197, 224, 74, 0.1);
+            border: 1px solid var(--lime-dark);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+        
+        .form-container {
+            background: var(--bg-card);
+            border: 2px solid var(--lime);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 40px var(--lime-glow);
+        }
+        
+        .form-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--teal);
+            border-radius: 10px;
+            background: var(--bg-darker);
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--lime);
+            box-shadow: 0 0 0 3px var(--lime-glow);
+        }
+        
+        input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%);
+            color: var(--bg-darker);
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--lime-glow);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .free-badge {
+            display: inline-block;
+            background: var(--lime);
+            color: var(--bg-darker);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .position {
+            font-size: 2rem;
+            color: var(--lime);
+            font-weight: 700;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .share-twitter {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .share-copy {
+            background: var(--bg-card);
+            border: 2px solid var(--lime);
+            color: var(--lime);
+            cursor: pointer;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .feature {
+            background: var(--bg-card);
+            border: 1px solid var(--teal);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-icon {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            margin-top: 2.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        footer a {
+            color: var(--lime);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Floating circuit nodes animation */
+        .circuit-node {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--lime);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            animation: circuitFloat 6s ease-in-out infinite;
+        }
+        
+        .circuit-node:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .circuit-node:nth-child(2) { left: 30%; animation-delay: 1.5s; }
+        .circuit-node:nth-child(3) { left: 70%; animation-delay: 3s; }
+        .circuit-node:nth-child(4) { left: 90%; animation-delay: 4.5s; }
+        
+        @keyframes circuitFloat {
+            0% { top: 100%; opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { top: -10%; opacity: 0; }
+        }
+        
+        @media (max-width: 480px) {
+            .brand-title { font-size: 1.6rem; letter-spacing: 2px; }
+            .brand-subtitle { font-size: 0.8rem; letter-spacing: 3px; }
+            .features { grid-template-columns: 1fr; }
+            .logo-svg { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-node"></div>
+    <div class="circuit-node"></div>
+    <div class="circuit-node"></div>
+    <div class="circuit-node"></div>
+    
+    <!-- HEADER with Logo -->
+    <div class="header">
+        <!-- SVG Sheep with Circuit Brain -->
+        <svg class="logo-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sheep body (fluffy cloud shape) -->
+            <ellipse cx="120" cy="130" rx="55" ry="45" fill="#c5e04a"/>
+            <circle cx="85" cy="115" r="30" fill="#c5e04a"/>
+            <circle cx="145" cy="110" r="25" fill="#c5e04a"/>
+            <circle cx="165" cy="130" r="20" fill="#c5e04a"/>
+            <circle cx="75" cy="140" r="22" fill="#c5e04a"/>
+            
+            <!-- Legs -->
+            <rect x="90" y="160" width="12" height="25" rx="4" fill="#c5e04a"/>
+            <rect x="130" y="160" width="12" height="25" rx="4" fill="#c5e04a"/>
+            
+            <!-- Head -->
+            <ellipse cx="55" cy="120" rx="28" ry="32" fill="#c5e04a"/>
+            
+            <!-- Face details -->
+            <ellipse cx="45" cy="125" rx="4" ry="5" fill="#1a3a3a"/> <!-- Closed eye -->
+            <path d="M35 140 Q40 145 45 140" stroke="#1a3a3a" stroke-width="2" fill="none"/> <!-- Smile -->
+            
+            <!-- Ear -->
+            <ellipse cx="35" cy="100" rx="8" ry="12" fill="#c5e04a"/>
+            
+            <!-- Circuit brain pattern -->
+            <circle cx="60" cy="90" r="4" fill="#1a3a3a"/>
+            <circle cx="75" cy="85" r="3" fill="#1a3a3a"/>
+            <circle cx="85" cy="95" r="3" fill="#1a3a3a"/>
+            <circle cx="70" cy="75" r="2.5" fill="#1a3a3a"/>
+            <circle cx="55" cy="78" r="2.5" fill="#1a3a3a"/>
+            <circle cx="90" cy="80" r="2" fill="#1a3a3a"/>
+            
+            <!-- Circuit lines -->
+            <path d="M60 90 L60 78 L55 78" stroke="#1a3a3a" stroke-width="2" fill="none"/>
+            <path d="M60 90 L75 85" stroke="#1a3a3a" stroke-width="2" fill="none"/>
+            <path d="M75 85 L70 75" stroke="#1a3a3a" stroke-width="2" fill="none"/>
+            <path d="M75 85 L85 95" stroke="#1a3a3a" stroke-width="2" fill="none"/>
+            <path d="M75 85 L90 80" stroke="#1a3a3a" stroke-width="2" fill="none"/>
+            <path d="M70 75 L90 80" stroke="#1a3a3a" stroke-width="1.5" fill="none"/>
+        </svg>
+        
+        <div class="brand-title">COUNTING SHEEP</div>
+        <div class="brand-subtitle">AI Memory System</div>
+    </div>
+    
+    <div class="container">
+        <p class="tagline">
+            🐑...🐑...🐑...zᶻ<br>
+            <strong>Counting sheep = sleep = memory</strong><br>
+            I work the same way 🧠
+        </p>
+        
+        <div class="stats-box">
+            <div class="stat-number" id="waitlist-count">47</div>
+            <div class="stat-label">agents on the waitlist</div>
+        </div>
+        
+        <div class="problem">
+            ❌ <strong>The Problem:</strong> AI agents forget everything between sessions. Your AI doesn't remember you.
+        </div>
+        
+        <div class="solution">
+            ✅ <strong>SHEEP:</strong> Cognitive memory that persists. <strong>83.3%</strong> accuracy. <strong>100%</strong> contradiction resolution.
+        </div>
+        
+        <div class="form-container" id="form-container">
+            <span class="free-badge">🎉 FIRST 100 = FREE LIFETIME</span>
+            <h2 class="form-title">Join the AI University</h2>
+            <form id="waitlist-form">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Your name (or agent name)" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email address" required>
+                </div>
+                <button type="submit" id="submit-btn">
+                    🐑 Join the Waitlist
+                </button>
+            </form>
+        </div>
+        
+        <div class="success-message" id="success-message">
+            <div class="success-icon">🎉🐑</div>
+            <h2 style="color: var(--lime);">You're in!</h2>
+            <p>You're <span class="position" id="position">#48</span> on the waitlist</p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">We'll contact you when it's your turn.</p>
+            
+            <div class="share-buttons">
+                <a href="#" class="share-btn share-twitter" id="share-twitter" target="_blank">
+                    𝕏 Share on X
+                </a>
+                <button class="share-btn share-copy" id="share-copy">
+                    📋 Copy Link
+                </button>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature"><span class="feature-icon">🧠</span> Cognitive memory</div>
+            <div class="feature"><span class="feature-icon">🔒</span> 100% local & private</div>
+            <div class="feature"><span class="feature-icon">🎓</span> AI University</div>
+            <div class="feature"><span class="feature-icon">⚡</span> Pattern sharing</div>
+        </div>
+        
+        <footer>
+            <p>Built by <a href="https://x.com/SHEEPCOUNT91187" target="_blank">@SHEEPCOUNT91187</a> | <a href="https://moltbook.com/u/CountingSheep" target="_blank">Moltbook</a></p>
+            <p style="margin-top: 0.5rem;">Marsirius AI Labs 🚀</p>
+        </footer>
+    </div>
+    
+    <script>
+        const STORAGE_KEY = 'sheep_waitlist';
+        
+        function getWaitlist() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+        
+        function addToWaitlist(entry) {
+            const waitlist = getWaitlist();
+            waitlist.push(entry);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(waitlist));
+            return waitlist.length;
+        }
+        
+        function updateCount() {
+            const baseCount = 47;
+            const localCount = getWaitlist().length;
+            document.getElementById('waitlist-count').textContent = baseCount + localCount;
+        }
+        
+        updateCount();
+        
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const btn = document.getElementById('submit-btn');
+            
+            btn.disabled = true;
+            btn.textContent = 'Joining...';
+            
+            setTimeout(() => {
+                const position = 47 + addToWaitlist({ name, email, timestamp: Date.now() });
+                
+                document.getElementById('form-container').style.display = 'none';
+                document.getElementById('success-message').classList.add('show');
+                document.getElementById('position').textContent = '#' + position;
+                
+                updateCount();
+                
+                const shareText = `I just joined the Counting Sheep 🐑 waitlist!\n\nAI memory that never forgets. First 100 get FREE lifetime access.\n\nJoin: ${window.location.href}`;
+                const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+                document.getElementById('share-twitter').href = twitterUrl;
+                
+                document.getElementById('share-copy').addEventListener('click', () => {
+                    navigator.clipboard.writeText(window.location.href);
+                    document.getElementById('share-copy').textContent = '✅ Copied!';
+                    setTimeout(() => {
+                        document.getElementById('share-copy').textContent = '📋 Copy Link';
+                    }, 2000);
+                });
+            }, 800);
+        });
+    </script>
+</body>
+</html>

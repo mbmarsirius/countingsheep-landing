@@ -1,0 +1,9 @@
+{
+  "name": "countingsheep-landing",
+  "version": "1.0.0",
+  "description": "Counting Sheep 🐑 - AI Memory That Never Forgets",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site, no build needed'"
+  }
+}
